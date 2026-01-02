@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>nyrex.hook</title>
+  <style>
+    :root {
+      --pink: #ff4fd8;
+      --pink-soft: #ff8be6;
+      --bg: #0b0b0d;
+      --bg-panel: #121216;
+      --border: #1f1f26;
+      --text: #ffffff;
+      --muted: #b7b7c2;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: radial-gradient(1200px 600px at 20% -10%, #1a1020 0%, transparent 60%),
+                  radial-gradient(1000px 500px at 80% 10%, #200f1a 0%, transparent 55%),
+                  var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(6px);
+    }
+
+    .logo {
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      font-size: 1.2rem;
+    }
+
+    .logo span {
+      color: var(--pink);
+    }
+
+    nav a {
+      margin-left: 24px;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    .hero {
+      padding: 120px 40px 80px;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 60px;
+    }
+
+    .hero h1 {
+      font-size: 3.2rem;
+      line-height: 1.1;
+      margin: 0 0 20px;
+    }
+
+    .hero h1 span {
+      color: var(--pink);
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 520px;
+    }
+
+    .cta {
+      margin-top: 32px;
+      display: flex;
+      gap: 16px;
+    }
+
+    .btn {
+      padding: 14px 22px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, var(--pink), var(--pink-soft));
+      color: #000;
+      border: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(255, 79, 216, 0.15);
+    }
+
+    .panel {
+      background: linear-gradient(180deg, #14141a, #0f0f14);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.45);
+    }
+
+    .panel-header {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #444;
+    }
+
+    .dot.pink { background: var(--pink); }
+
+    .mock-ui {
+      height: 260px;
+      border-radius: 10px;
+      background: radial-gradient(600px 200px at 20% 0%, rgba(255,79,216,0.12), transparent 60%),
+                  #0c0c11;
+      border: 1px solid var(--border);
+      padding: 16px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    section.features {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .feature {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    .feature h3 {
+      margin-top: 0;
+      font-size: 1.1rem;
+    }
+
+    .feature p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 40px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    footer span {
+      color: var(--pink);
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      section.features {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">nyrex<span>.hook</span></div>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#status">Status</a>
+      <a href="#download">Download</a>
+    </nav>
+  </header>
+
+  <main class="hero">
+    <div>
+      <h1>Precision. Control.<br><span>Nyrex</span>.</h1>
+      <p>
+        A clean, external Roblox tool focused on performance, stability, and a modern UI.
+        Built for users who want power without clutter.
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="#download">Download</a>
+        <a class="btn" href="#features">View Features</a>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot pink"></div>
+      </div>
+      <div class="mock-ui">
+        ▸ nyrex.hook
+        <br/><br/>
+        [ Aimbot ]  [ Visuals ]  [ Misc ]
+        <br/><br/>
+        Enabled: true
+        <br/>
+        FOV: 200
+        <br/>
+        Input: Hold
+        <br/>
+        Bind: Mouse2
+      </div>
+    </div>
+  </main>
+
+  <section id="features" class="features">
+    <div class="feature">
+      <h3>External & Stable</h3>
+      <p>Runs externally with a focus on stability and minimal performance impact.</p>
+    </div>
+    <div class="feature">
+      <h3>Modern UI</h3>
+      <p>Clean black, white, and pink aesthetic inspired by in-game menus.</p>
+    </div>
+    <div class="feature">
+      <h3>Constant Updates</h3>
+      <p>Frequently updated to stay compatible and smooth.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div>© 2026 <span>nyrex.hook</span></div>
+    <div>Not affiliated with Roblox Corporation</div>
+  </footer>
+</body>
+</html>
